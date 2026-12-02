@@ -36,3 +36,4 @@ use the editor.
 - Buttons use the btn/btn-* utilities in src/styles.css for one consistent style (softly rounded rectangle, flat, no glow or lift) — restyle there, not per page.
 - The home hero follows the owner's reference design: on lg+ the photo sits on the right clipped with a slanted edge (clip-path) beside the text; below lg the same image shows uncropped (object-contain, natural aspect) under the text, because the owner wants the full photo on phones. No dark shadows.
 - Headings use the --font-display token and body --font-sans (src/styles.css, loaded in __root.tsx) — change typefaces there only.
+- The footer uses its own dark-background logo asset with the logo-3d utility; the header logo stays the original with no effects, because the owner wants depth only on the dark footer.

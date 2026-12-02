@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
-import logo from "@/assets/shree-rama-navbar-logo.png.asset.json";
+import logo from "@/assets/shree-rama-footer-logo.png.asset.json";
 import { contact, locationUrl, navigation } from "@/lib/site";
 
 export function Footer() {
@@ -8,9 +8,7 @@ export function Footer() {
     <footer className="curve-top relative mt-24 bg-primary text-primary-foreground">
       <div className="container-x grid gap-12 pb-10 pt-20 md:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
         <div>
-          <div className="logo-plaque inline-flex w-fit rounded bg-card px-2 py-1">
-            <img src={logo.url} alt="Shree Rama Ready Mix Concrete" className="h-16 w-auto" loading="lazy" />
-          </div>
+          <img src={logo.url} alt="Shree Rama Ready Mix Concrete" width={1476} height={497} className="logo-3d h-20 w-auto" loading="lazy" />
           <p className="mt-6 max-w-xs text-sm leading-relaxed opacity-80">
             Quality ready-mix concrete, engineered mixes and dependable delivery for homes, businesses and infrastructure.
           </p>

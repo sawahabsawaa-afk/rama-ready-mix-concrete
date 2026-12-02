@@ -59,17 +59,15 @@ function Index() {
     <>
       {/* Hero — matches the owner's reference design */}
       <section className="bg-hero">
-        <div className="relative isolate overflow-hidden lg:min-h-[max(calc(100svh-12.5rem),38rem)]">
+        <div className="relative isolate overflow-hidden lg:min-h-[clamp(27rem,60svh,32rem)]">
           <div aria-hidden="true" className="hero-dots pointer-events-none absolute inset-0 -z-10 lg:hidden" />
           <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 -z-10 hidden lg:block" />
           <div aria-hidden="true" className="hero-grain pointer-events-none absolute inset-0 -z-10 hidden lg:block" />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-[2.25rem] hidden w-[56%] bg-ink/10 [clip-path:polygon(40%_0,100%_0,100%_100%,0_100%)] lg:block" />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-[0.75rem] hidden w-[56%] bg-accent [clip-path:polygon(40%_0,100%_0,100%_100%,0_100%)] lg:block" />
           <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-24 -z-10 size-64 rounded-full border border-accent/25 lg:top-auto lg:right-auto lg:-bottom-40 lg:-left-40 lg:size-96">
             <span className="absolute inset-8 rounded-full border border-accent/20" />
             <span className="absolute inset-16 rounded-full border border-accent/15" />
           </div>
-          <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-[56%] lg:[clip-path:polygon(40%_0,100%_0,100%_100%,0_100%)]">
+          <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-[50%] lg:[clip-path:polygon(28%_0,100%_0,100%_100%,0_100%)]">
             <img
               src={heroBg.url}
               alt="Shree Rama transit mixer truck in front of the cement silos at the batching plant"
@@ -79,13 +77,13 @@ function Index() {
               className="hero-fade hidden size-full object-cover object-[72%_60%] lg:block"
             />
           </div>
-          <div className="container-x relative pt-11 pb-10 md:pt-20 md:pb-14 lg:max-w-none lg:px-[5%] lg:flex lg:min-h-[max(calc(100svh-12.5rem),38rem)] lg:items-center lg:py-16">
+          <div className="container-x relative pt-11 pb-10 md:pt-20 md:pb-14 lg:max-w-none lg:px-[5%] lg:flex lg:min-h-[clamp(27rem,60svh,32rem)] lg:items-center lg:py-12">
             <div className="lg:max-w-[56%]">
-              <h1 className="hero-rise text-[clamp(2.6rem,5vw,5.5rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+              <h1 className="hero-rise text-[clamp(2.6rem,4vw,4rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
                 Shree Rama<br />
                 <span className="lg:whitespace-nowrap"><span className="hero-underline text-accent">Ready Mix</span> Concrete</span>
               </h1>
-              <ul className="hero-rise mt-6 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-base text-ink/75 [animation-delay:120ms] sm:gap-x-3 md:mt-7 md:text-xl lg:flex-nowrap lg:whitespace-nowrap">
+              <ul className="hero-rise mt-6 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-base text-ink/75 [animation-delay:120ms] sm:gap-x-3 md:mt-6 md:text-lg lg:flex-nowrap lg:whitespace-nowrap">
                 {["Superior Quality", "On-Time Delivery", "Stronger Construction"].map((t, i) => (
                   <li key={t} className="flex items-center gap-2 sm:gap-3">
                     <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-accent sm:hidden" />
@@ -127,20 +125,26 @@ function Index() {
         </div>
       </section>
 
-      {/* Sectors */}
+      {/* Service area */}
       <section className="container-x pt-20 md:pt-24">
-        <div className="max-w-2xl">
-          <Eyebrow>Who we supply</Eyebrow>
-          <h2 className="mt-4 text-[clamp(1.75rem,4vw,2.5rem)] font-bold leading-tight text-primary">Concrete for every kind of build.</h2>
-        </div>
-        <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-          {sectors.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="bg-card p-6 md:p-7">
-              <span className="grid size-11 place-items-center rounded-lg bg-accent-soft text-primary"><Icon className="size-5" /></span>
-              <h3 className="mt-5 text-lg font-bold text-primary">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
-            </div>
-          ))}
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+          <div>
+            <Eyebrow>Where we deliver</Eyebrow>
+            <h2 className="mt-4 text-[clamp(1.75rem,4vw,2.5rem)] font-bold leading-tight text-primary">Every kind of build, across Mahabubnagar.</h2>
+            <p className="mt-5 leading-relaxed text-muted-foreground">We supply ready-mix concrete for homes, commercial buildings, industrial floors and public works. All of our services are available to sites within Mahabubnagar district and the nearby areas around it.</p>
+            <p className="mt-6 inline-flex items-center gap-2.5 text-sm font-semibold text-primary"><MapPin className="size-4 shrink-0 text-accent" />Service area: Mahabubnagar district and nearby</p>
+          </div>
+          <dl className="divide-y divide-border border-y border-border">
+            {sectors.map(({ icon: Icon, title, text }) => (
+              <div key={title} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 py-5 md:py-6">
+                <Icon className="mt-1 size-6 shrink-0 text-accent" strokeWidth={1.6} />
+                <div>
+                  <dt className="font-display text-lg font-bold text-primary">{title}</dt>
+                  <dd className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{text}</dd>
+                </div>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
