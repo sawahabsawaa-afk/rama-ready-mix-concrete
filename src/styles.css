@@ -195,3 +195,10 @@ body { font-family: var(--font-sans); }
 @utility card-soft { background: var(--card); border: 1px solid var(--border); border-radius: 1.75rem; box-shadow: var(--shadow-soft); transition: transform .3s, box-shadow .3s; &:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); } }
 @utility curve-bottom { border-bottom-left-radius: 50% 3rem; border-bottom-right-radius: 50% 3rem; }
 @utility curve-top { border-top-left-radius: 50% 3rem; border-top-right-radius: 50% 3rem; }
+@keyframes truck-drive { from { transform: translateX(-100%); } to { transform: translateX(100vw); } }
+@keyframes truck-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+@keyframes truck-wheel { to { transform: rotate(360deg); } }
+@utility truck-drive { animation: truck-drive 12s linear infinite; will-change: transform; @media (min-width: 768px) { animation-duration: 18s; } @media (prefers-reduced-motion: reduce) { animation: none; transform: translateX(calc(50vw - 50%)); } }
+@utility truck-bob { animation: truck-bob .9s ease-in-out infinite; @media (prefers-reduced-motion: reduce) { animation: none; } }
+@utility truck-wheel { transform-box: fill-box; transform-origin: center; animation: truck-wheel .8s linear infinite; @media (prefers-reduced-motion: reduce) { animation: none; } }
+@utility truck-road { background-image: repeating-linear-gradient(90deg, color-mix(in oklab, var(--ink) 22%, transparent) 0 26px, transparent 26px 52px); }

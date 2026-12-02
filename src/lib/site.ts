@@ -20,7 +20,7 @@ export const grades = [
   { name: "M10 – M15", use: "PCC, levelling courses, flooring base and non-structural work." },
   { name: "M20 – M25", use: "Residential slabs, beams, columns, footings and RCC work." },
   { name: "M30 – M35", use: "Commercial buildings, heavy slabs, pavements and industrial floors." },
-  { name: "M40 & above", use: "High-rise structures, bridges, pre-stressed and special works." },
+  { name: "M40", use: "Our highest grade — heavily loaded columns, beams and demanding structural work." },
 ];
 
 export const specialties = [
@@ -33,7 +33,7 @@ export const specialties = [
 ];
 
 export const stats = [
-  { value: "M10–M60", label: "Concrete grades" },
+  { value: "M10–M40", label: "Concrete grades" },
   { value: "100%", label: "Batch-tested mixes" },
   { value: "On-time", label: "Planned deliveries" },
   { value: "24×7", label: "Site support on request" },

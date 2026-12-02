@@ -6,7 +6,7 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { grades, pageHead, specialties } from "@/lib/site";
 
 export const Route = createFileRoute("/products")({
-  head: () => pageHead("Our Products", "Ready-mix concrete grades M10 to M60 and specialty concretes: pump mix, self-compacting, waterproof, fibre-reinforced and more."),
+  head: () => pageHead("Our Products", "Ready-mix concrete grades M10 to M40 and specialty concretes: pump mix, self-compacting, waterproof, fibre-reinforced and more."),
   component: Products,
 });
 

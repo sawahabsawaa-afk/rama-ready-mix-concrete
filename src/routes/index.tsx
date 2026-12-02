@@ -8,10 +8,11 @@ import fleet from "@/assets/fleet.jpg.asset.json";
 import skyline from "@/assets/skyline.jpg.asset.json";
 import lightBg from "@/assets/light_background.jpg.asset.json";
 import { Eyebrow } from "@/components/site/PageHero";
+import { TruckBand } from "@/components/site/TruckBand";
 import { contact, locationUrl, pageHead } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
-  head: () => pageHead("Premium Ready Mix Concrete", "Shree Rama Ready Mix Concrete supplies quality-tested concrete grades M10 to M60 with planned, on-time delivery. Many projects completed across homes, commercial and infrastructure."),
+  head: () => pageHead("Premium Ready Mix Concrete", "Shree Rama Ready Mix Concrete supplies quality-tested concrete grades M10 to M40 with planned, on-time delivery. Many projects completed across homes, commercial and infrastructure."),
   component: Index,
 });
 
@@ -38,7 +39,7 @@ const steps = [
 const guide = [
   ["What it is", "Ready-mix concrete is concrete that is made in a batching plant instead of on your site. Cement, sand, aggregates, water and admixtures are weighed by a computer to a fixed recipe, mixed, and loaded into a transit mixer. The drum keeps turning on the road so the concrete reaches you fresh, uniform and ready to place.", "Because every batch follows the same recipe, the strength you are promised is the strength you get — in the first truck and in the last."],
   ["How it differs from mixing on site", "Site mixing depends on the people and the day: materials are measured by eye or by volume, water is added by feel, and quality changes from one batch to the next. It also needs space for cement bags, sand and aggregates, and it leaves dust and waste behind.", "With ready-mix, nothing is stored on your site, large pours finish in hours rather than days, and the mix is checked before it leaves the plant. You pay for the concrete you use, not for the material you lose."],
-  ["Understanding the grades", "The grade tells you how strong the concrete will be after 28 days. In M20, the number means a strength of 20 newtons per square millimetre. Lower grades such as M10 and M15 are used for levelling and base layers. M20 and M25 are common for house slabs, beams, columns and footings. M30 and above are used where loads are heavy — commercial buildings, industrial floors, tall structures and bridges.", "Your structural engineer decides the grade. We design the mix to reach it."],
+  ["Understanding the grades", "The grade tells you how strong the concrete will be after 28 days. In M20, the number means a strength of 20 newtons per square millimetre. Lower grades such as M10 and M15 are used for levelling and base layers. M20 and M25 are common for house slabs, beams, columns and footings. M30 to M40 are used where loads are heavy — commercial buildings, industrial floors and other demanding structures.", "Your structural engineer decides the grade. We design the mix to reach it."],
   ["What we need to plan your pour", "To give you an accurate quotation we need four things: the grade, the quantity in cubic metres, the location of your site, and the date and time you want to pour. It also helps to know how the concrete will be placed — directly from the truck or with a pump — and whether the truck can reach the pour point."],
   ["After the concrete is placed", "Concrete gains its strength over time, and only if it stays moist. Keep the surface wet for at least seven days, and longer in hot, dry weather. Do not remove the supports under slabs and beams until your engineer says the concrete is strong enough. Good curing costs very little and makes the difference between a surface that lasts and one that cracks."],
 ] as const;
@@ -153,6 +154,8 @@ function Index() {
         </div>
       </section>
 
+      <TruckBand />
+
       {/* Introduction */}
       <section className="container-x grid items-center gap-12 py-20 md:py-24 lg:grid-cols-2">
         <div className="grid grid-cols-2 gap-4">
@@ -231,7 +234,7 @@ function Index() {
         <div>
           <Eyebrow>Concrete products</Eyebrow>
           <h2 className="mt-4 text-[clamp(2rem,4.5vw,3rem)] font-bold leading-tight text-primary">A grade for every structure.</h2>
-          <p className="mt-5 leading-relaxed text-muted-foreground">We supply standard grades <strong className="text-primary">M10 to M25</strong> for PCC, levelling, residential slabs, beams, columns and footings, and high-strength grades <strong className="text-primary">M30 to M60</strong> for commercial buildings, industrial floors, high-rise structures and bridges.</p>
+          <p className="mt-5 leading-relaxed text-muted-foreground">We supply standard grades <strong className="text-primary">M10 to M25</strong> for PCC, levelling, residential slabs, beams, columns and footings, and high-strength grades <strong className="text-primary">M30 to M40</strong> for commercial buildings, heavy slabs and industrial floors.</p>
           <p className="mt-4 leading-relaxed text-muted-foreground">For demanding work we also produce specialty mixes — pump mix, self-compacting, waterproof, fibre-reinforced, early-strength and lightweight concrete — each designed for the job it has to do.</p>
           <Link to="/products" className="btn btn-outline mt-8">View All Products <ArrowRight className="size-4" /></Link>
         </div>
@@ -268,7 +271,7 @@ function Index() {
           <div>
             <Eyebrow>Achievements</Eyebrow>
             <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-8">
-              {[["Many", "Projects completed"], ["M10–M60", "Grades produced"], ["100%", "Batch-tested mixes"], ["On-time", "Planned deliveries"]].map(([v, l]) => (
+              {[["Many", "Projects completed"], ["M10–M40", "Grades produced"], ["100%", "Batch-tested mixes"], ["On-time", "Planned deliveries"]].map(([v, l]) => (
                 <div key={l} className="border-t-2 border-accent pt-4"><p className="font-display text-[clamp(1.75rem,4vw,2.5rem)] font-bold text-primary">{v}</p><p className="text-muted-foreground">{l}</p></div>
               ))}
             </div>
