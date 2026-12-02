@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone, Quote } from "lucide-react";
-import heroBg from "@/assets/plant_calm_sky.jpg.asset.json";
+import { ArrowRight, ArrowUpRight, Building2, Factory, Home, Mail, MapPin, Phone, Quote, Route as RoadIcon } from "lucide-react";
+import heroBg from "@/assets/plant_fleet_row.jpg.asset.json";
 import pour from "@/assets/pour.jpg.asset.json";
 import lab from "@/assets/lab.jpg.asset.json";
 import slab from "@/assets/slab.jpg.asset.json";
@@ -14,6 +14,20 @@ export const Route = createFileRoute("/")({
   head: () => pageHead("Premium Ready Mix Concrete", "Shree Rama Ready Mix Concrete supplies quality-tested concrete grades M10 to M60 with planned, on-time delivery. Many projects completed across homes, commercial and infrastructure."),
   component: Index,
 });
+
+const sectors = [
+  { icon: Home, title: "Residential", text: "Individual homes, villas and apartment blocks — footings, columns, beams and slabs." },
+  { icon: Building2, title: "Commercial", text: "Offices, retail and commercial complexes with large, tightly scheduled pours." },
+  { icon: Factory, title: "Industrial", text: "Warehouses, sheds and heavy-duty floors that need high-strength, durable mixes." },
+  { icon: RoadIcon, title: "Infrastructure", text: "Roads, bridges and public works supplied to specification, pour after pour." },
+];
+
+const steps = [
+  ["Share your requirement", "Tell us the grade, quantity, site location and pour date."],
+  ["Mix design & quote", "We confirm the right mix for your structure and send a clear quotation."],
+  ["Batching & testing", "Concrete is batched by computer and checked before it leaves the plant."],
+  ["Delivery & pour", "Transit mixers arrive in a planned sequence, with pump support if needed."],
+] as const;
 
 function Prose({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -39,38 +53,57 @@ function Index() {
     <>
       {/* Hero — one company image for every screen size */}
       <section className="bg-background">
-        <div className="relative isolate flex min-h-[max(calc(100svh-5rem),42rem)] items-start overflow-hidden md:min-h-[42rem] lg:min-h-[calc(100svh-12rem)] lg:items-center">
+        <div className="relative isolate flex min-h-[max(calc(100svh-5rem),42rem)] items-start overflow-hidden md:min-h-[42rem] lg:min-h-[max(calc(100svh-12rem),44rem)]">
           <img
             src={heroBg.url}
-            alt="Concrete batching plant and a transit mixer under an open sky"
+            alt="Row of transit mixers parked in front of the batching plant and office"
             fetchPriority="high"
             width={1792}
             height={1008}
-            className="absolute inset-0 -z-10 size-full object-cover object-[92%_100%] lg:object-[50%_70%]"
+            className="absolute inset-0 -z-10 size-full object-cover object-[34%_100%] md:object-[60%_100%] lg:object-[50%_100%]"
           />
-          <div className="container-x pt-10 pb-16 md:pt-16 lg:py-24">
-            <div className="max-w-xl">
-              <h1 className="text-[clamp(2rem,4.6vw,3.5rem)] font-bold leading-[1.12] text-balance text-primary">
-                Ready-mix concrete you can build on.
+          <div className="container-x pt-10 pb-16 md:pt-14 lg:pt-16">
+            <div className="max-w-md lg:max-w-lg xl:max-w-xl">
+              <h1 className="text-[clamp(2rem,4.4vw,3.4rem)] font-extrabold leading-[1.1] text-balance text-primary">
+                Ready-mix concrete, delivered at scale.
               </h1>
-              <p className="mt-4 max-w-md text-base leading-relaxed text-foreground/75 md:mt-5 md:text-lg">
+              <p className="mt-4 max-w-md text-base leading-relaxed text-foreground/85 md:mt-5 md:text-lg">
                 Shree Rama supplies quality-tested concrete in grades M10 to M60, delivered on schedule for homes, commercial buildings and infrastructure.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-3">
-                <Link to="/contact" className="btn btn-dark">Request a Quote <ArrowRight className="size-4" /></Link>
-                <Link to="/projects" className="btn btn-outline bg-card">Our Projects</Link>
+                <Link to="/contact" className="btn btn-accent">Request a Quote <ArrowRight className="size-4" /></Link>
+                <Link to="/projects" className="btn btn-outline">Our Projects</Link>
               </div>
             </div>
           </div>
         </div>
-        <dl className="container-x grid grid-cols-2 gap-x-6 gap-y-5 border-t border-border py-6 md:grid-cols-4 md:py-7">
-          {stats.map((s) => (
-            <div key={s.label} className="border-l-2 border-accent pl-4">
-              <dd className="font-display text-xl font-bold text-primary md:text-2xl">{s.value}</dd>
-              <dt className="text-sm text-muted-foreground">{s.label}</dt>
+        <div className="bg-primary text-primary-foreground">
+          <dl className="container-x grid grid-cols-2 gap-x-6 gap-y-6 py-7 md:grid-cols-4 md:py-8">
+            {stats.map((s) => (
+              <div key={s.label} className="border-l-2 border-accent pl-4">
+                <dd className="font-display text-xl font-bold md:text-2xl">{s.value}</dd>
+                <dt className="mt-0.5 text-sm text-primary-foreground/75">{s.label}</dt>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* Sectors */}
+      <section className="container-x pt-20 md:pt-24">
+        <div className="max-w-2xl">
+          <Eyebrow>Who we supply</Eyebrow>
+          <h2 className="mt-4 text-[clamp(1.75rem,4vw,2.5rem)] font-bold leading-tight text-primary">Concrete for every kind of build.</h2>
+        </div>
+        <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+          {sectors.map(({ icon: Icon, title, text }) => (
+            <div key={title} className="bg-card p-6 md:p-7">
+              <span className="grid size-11 place-items-center rounded-lg bg-accent-soft text-primary"><Icon className="size-5" /></span>
+              <h3 className="mt-5 text-lg font-bold text-primary">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
             </div>
           ))}
-        </dl>
+        </div>
       </section>
 
       {/* Introduction */}
@@ -86,6 +119,23 @@ function Index() {
           <p className="mt-4 leading-relaxed text-muted-foreground">Over the years we have completed many projects — from individual homes and apartment blocks to commercial complexes, warehouses and public works. Builders return to us because our quality is consistent, our deliveries are on time and our team stays involved from the first enquiry to the final pour.</p>
           <Link to="/about" className="btn btn-dark mt-8">More About Us <ArrowRight className="size-4" /></Link>
         </div>
+      </section>
+
+      {/* How we work */}
+      <section className="container-x pb-20 md:pb-24">
+        <div className="max-w-2xl">
+          <Eyebrow>How we work</Eyebrow>
+          <h2 className="mt-4 text-[clamp(1.75rem,4vw,2.5rem)] font-bold leading-tight text-primary">From your enquiry to the final pour.</h2>
+        </div>
+        <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map(([title, text], i) => (
+            <li key={title} className="border-t-2 border-primary/15 pt-5">
+              <span className="font-display text-sm font-bold tracking-widest text-accent">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-2 text-lg font-bold text-primary">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       {/* Services */}
