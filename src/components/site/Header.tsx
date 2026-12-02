@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Mail, MapPin, Phone, X } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 import logo from "@/assets/shree-rama-navbar-logo.png.asset.json";
-import { contact, locationUrl, navigation } from "@/lib/site";
+import { navigation } from "@/lib/site";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -57,12 +57,6 @@ export function Header() {
               ))}
             </ul>
           </nav>
-          <div className="grid gap-3 border-t border-border p-6 text-sm text-muted-foreground">
-            <span className="flex items-center gap-3"><Phone className="size-4 text-accent" />{contact.phone}</span>
-            <span className="flex items-center gap-3"><Mail className="size-4 text-accent" />{contact.email}</span>
-            <a href={locationUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-accent"><MapPin className="size-4 text-accent" />Our plant location</a>
-            <Link to="/contact" onClick={() => setOpen(false)} className="btn btn-accent mt-2 justify-center">Get a Quote <ArrowRight className="size-4" /></Link>
-          </div>
         </aside>
       </div>
     </>
