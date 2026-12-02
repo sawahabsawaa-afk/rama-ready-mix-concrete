@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone, Quote } from "lucide-react";
-import heroBg from "@/assets/concrete_company_plant.jpg.asset.json";
+import heroBg from "@/assets/concrete_plant_light_desktop.jpg.asset.json";
 import pour from "@/assets/pour.jpg.asset.json";
 import lab from "@/assets/lab.jpg.asset.json";
 import slab from "@/assets/slab.jpg.asset.json";
@@ -38,7 +38,7 @@ function Index() {
   return (
     <>
       {/* Hero — one company image for every screen size */}
-      <section className="bg-primary text-primary-foreground">
+      <section className="bg-background">
         <div className="relative isolate flex min-h-[calc(100svh-5rem)] items-start overflow-hidden md:min-h-[calc(100svh-12rem)] md:items-center">
           <img
             src={heroBg.url}
@@ -46,30 +46,30 @@ function Index() {
             fetchPriority="high"
             width={1792}
             height={1008}
-            className="absolute inset-0 -z-10 size-full object-cover object-[84%_100%] md:object-center"
+            className="absolute inset-0 -z-10 size-full object-cover object-[80%_100%] md:object-center"
           />
-          <div className="absolute inset-0 -z-10 bg-linear-to-b from-primary via-primary/85 via-55% to-primary/5 to-88% md:bg-linear-to-r md:from-primary md:via-primary/75 md:via-45% md:to-primary/0 md:to-80%" />
-          <div className="container-x py-12 md:py-24">
+          <div className="absolute inset-0 -z-10 bg-linear-to-b from-background via-background/85 via-50% to-background/0 to-85% md:bg-linear-to-r md:from-background md:via-background/80 md:via-40% md:to-background/0 md:to-75%" />
+          <div className="container-x pt-10 pb-64 md:py-24">
             <div className="max-w-2xl">
               <Eyebrow>Ready-mix concrete supplier</Eyebrow>
-              <h1 className="mt-5 text-[clamp(2.25rem,6.5vw,4.75rem)] font-extrabold leading-[1.05]">
+              <h1 className="mt-5 text-[clamp(2.25rem,6.5vw,4.75rem)] font-extrabold leading-[1.05] text-primary">
                 Shree Rama<br /><span className="text-accent">Ready Mix</span> Concrete
               </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-primary-foreground/85 md:mt-6 md:text-lg">
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-foreground/80 md:mt-6 md:text-lg">
                 Superior quality concrete, on-time delivery and stronger construction. We have successfully completed many projects across homes, commercial buildings, industries and infrastructure — and we are ready for yours.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link to="/contact" className="btn btn-accent">Request a Quote <ArrowRight className="size-4" /></Link>
-                <Link to="/projects" className="btn btn-ghost-light">Our Projects</Link>
+                <Link to="/contact" className="btn btn-dark">Request a Quote <ArrowRight className="size-4" /></Link>
+                <Link to="/projects" className="btn btn-outline bg-background/70 backdrop-blur">Our Projects</Link>
               </div>
             </div>
           </div>
         </div>
-        <dl className="container-x grid grid-cols-2 gap-x-6 gap-y-5 border-t border-primary-foreground/10 py-6 md:grid-cols-4 md:py-7">
+        <dl className="container-x grid grid-cols-2 gap-x-6 gap-y-5 border-t border-border py-6 md:grid-cols-4 md:py-7">
           {stats.map((s) => (
             <div key={s.label} className="border-l-2 border-accent pl-4">
-              <dd className="font-display text-xl font-bold md:text-2xl">{s.value}</dd>
-              <dt className="text-sm text-primary-foreground/70">{s.label}</dt>
+              <dd className="font-display text-xl font-bold text-primary md:text-2xl">{s.value}</dd>
+              <dt className="text-sm text-muted-foreground">{s.label}</dt>
             </div>
           ))}
         </dl>
