@@ -145,8 +145,8 @@ function Index() {
           <dl className="divide-y divide-border border-y border-border">
             {sectors.map(({ title, text }) => (
               <div key={title} className="py-5 md:py-6">
-                <dt className="font-display text-lg font-bold text-primary">{title}</dt>
-                <dd className="mt-1.5 leading-relaxed text-muted-foreground">{text}</dd>
+                <dt className="flex items-center gap-3 font-display text-xl font-bold tracking-tight text-primary md:text-2xl"><span aria-hidden="true" className="h-5 w-0.5 shrink-0 bg-accent" />{title}</dt>
+                <dd className="mt-3 leading-relaxed text-muted-foreground">{text}</dd>
               </div>
             ))}
           </dl>
@@ -193,12 +193,14 @@ function Index() {
             <h2 className="mt-4 text-[clamp(1.75rem,4vw,2.5rem)] font-bold leading-tight text-primary">What ready-mix concrete is, and what it does for your build.</h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">A short guide for owners, engineers and contractors who want to understand what they are ordering before the first truck arrives.</p>
           </div>
-          <div className="space-y-9">
-            {guide.map(([title, ...paras]) => (
-              <article key={title}>
-                <h3 className="text-xl font-bold text-primary">{title}</h3>
-                {paras.map((t) => (
-                  <p key={t} className="mt-3 leading-relaxed text-muted-foreground">{t}</p>
+          <div className="divide-y divide-border">
+            {guide.map(([title, ...paras], i) => (
+              <article key={title} className="py-9 first:pt-0 last:pb-0 md:py-10">
+                <p className="font-display text-sm font-bold tracking-[0.2em] text-accent">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="mt-2 text-[clamp(1.5rem,3vw,1.875rem)] font-bold leading-tight tracking-tight text-primary">{title}</h3>
+                <span aria-hidden="true" className="mt-4 block h-0.5 w-12 bg-accent" />
+                {paras.map((t, j) => (
+                  <p key={t} className={`leading-[1.75] text-muted-foreground ${j === 0 ? "mt-5" : "mt-4"}`}>{t}</p>
                 ))}
               </article>
             ))}
