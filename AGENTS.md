@@ -34,4 +34,4 @@ use the editor.
 - The mobile side menu is rendered outside <header>: the header's backdrop-blur would otherwise trap the fixed drawer inside it.
 - Site-wide content (nav, contact details, grades) lives in src/lib/site.ts so pages stay in sync; contact values are placeholders until the owner supplies them.
 - Buttons use the btn/btn-* utilities in src/styles.css for a consistent pill style.
-- The home hero uses one image file for every breakpoint (no <picture>/mobile variant); only object-position and the overlay direction change per breakpoint, so all devices show the same wallpaper.
+- The home hero uses one image file for every breakpoint (no <picture>/mobile variant): phones show it whole and uncropped under the text, lg+ shows it full-bleed; keep overlays off the plant so the photo stays crisp.

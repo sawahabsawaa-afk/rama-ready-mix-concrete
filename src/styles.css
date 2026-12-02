@@ -167,7 +167,6 @@ body { font-family: var(--font-sans); }
 @utility container-x { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1.25rem; @media (min-width: 768px) { padding-inline: 2rem; } }
 @utility shadow-soft { box-shadow: var(--shadow-soft); }
 @utility shadow-lift { box-shadow: var(--shadow-lift); }
-@utility logo-relief { filter: drop-shadow(0 1px 0 color-mix(in oklab, var(--primary) 18%, transparent)) drop-shadow(0 3px 4px color-mix(in oklab, var(--primary) 16%, transparent)); }
 @utility logo-plaque { box-shadow: 0 3px 10px -2px color-mix(in oklab, var(--accent) 22%, transparent), 0 1px 1px color-mix(in oklab, var(--primary) 6%, transparent); }
 @utility btn { display: inline-flex; align-items: center; gap: .5rem; border-radius: 999px; padding: .85rem 1.6rem; font-weight: 600; font-size: .95rem; transition: transform .2s, box-shadow .2s, background .2s; &:hover { transform: translateY(-2px); } }
 @utility btn-accent { background: var(--accent); color: var(--accent-foreground); box-shadow: 0 10px 24px -10px var(--accent); }

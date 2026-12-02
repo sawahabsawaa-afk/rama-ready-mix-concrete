@@ -39,17 +39,19 @@ function Index() {
     <>
       {/* Hero — one company image for every screen size */}
       <section className="bg-background">
-        <div className="relative isolate flex min-h-[calc(100svh-5rem)] items-start overflow-hidden md:min-h-[calc(100svh-12rem)] md:items-center">
+        <div className="relative isolate flex items-start overflow-hidden lg:min-h-[calc(100svh-12rem)] lg:items-center">
           <img
             src={heroBg.url}
             alt="Shree Rama batching plant with a fleet of transit mixers"
             fetchPriority="high"
             width={1792}
             height={1008}
-            className="absolute inset-0 -z-10 size-full object-cover object-[80%_100%] md:object-center"
+            className="absolute inset-x-0 bottom-0 -z-10 h-auto w-full lg:inset-0 lg:size-full lg:object-cover lg:object-center"
           />
-          <div className="absolute inset-0 -z-10 bg-linear-to-b from-background via-background/85 via-50% to-background/0 to-85% md:bg-linear-to-r md:from-background md:via-background/80 md:via-40% md:to-background/0 md:to-75%" />
-          <div className="container-x pt-10 pb-64 md:py-24">
+          {/* Phones: soften only the seam where the sky meets the page. Larger screens: a faint wash behind the text, the plant stays untouched. */}
+          <div className="absolute inset-x-0 bottom-[calc(56.25vw-3rem)] -z-10 h-12 bg-linear-to-b from-background to-background/0 lg:hidden" />
+          <div className="absolute inset-y-0 left-0 -z-10 hidden w-1/2 bg-linear-to-r from-background/75 to-background/0 lg:block" />
+          <div className="container-x pt-10 pb-[calc(56.25vw-1rem)] md:pt-16 lg:py-24">
             <div className="max-w-2xl">
               <Eyebrow>Ready-mix concrete supplier</Eyebrow>
               <h1 className="mt-5 text-[clamp(2.25rem,6.5vw,4.75rem)] font-extrabold leading-[1.05] text-primary">
@@ -60,7 +62,7 @@ function Index() {
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link to="/contact" className="btn btn-dark">Request a Quote <ArrowRight className="size-4" /></Link>
-                <Link to="/projects" className="btn btn-outline bg-background/70 backdrop-blur">Our Projects</Link>
+                <Link to="/projects" className="btn btn-outline bg-background/80">Our Projects</Link>
               </div>
             </div>
           </div>
