@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone, Quote } from "lucide-react";
-import heroBg from "@/assets/concrete_plant_light_desktop.jpg.asset.json";
+import heroBg from "@/assets/plant_calm_sky.jpg.asset.json";
 import pour from "@/assets/pour.jpg.asset.json";
 import lab from "@/assets/lab.jpg.asset.json";
 import slab from "@/assets/slab.jpg.asset.json";
@@ -39,27 +39,26 @@ function Index() {
     <>
       {/* Hero — one company image for every screen size */}
       <section className="bg-background">
-        <div className="relative isolate flex min-h-[max(calc(100svh-5rem),40rem)] items-start overflow-hidden md:min-h-[42rem] lg:min-h-[calc(100svh-12rem)] lg:items-center">
+        <div className="relative isolate flex min-h-[max(calc(100svh-5rem),42rem)] items-start overflow-hidden md:min-h-[42rem] lg:min-h-[calc(100svh-12rem)] lg:items-center">
           <img
             src={heroBg.url}
-            alt="Shree Rama batching plant with a fleet of transit mixers"
+            alt="Concrete batching plant and a transit mixer under an open sky"
             fetchPriority="high"
             width={1792}
             height={1008}
-            className="absolute inset-0 -z-10 size-full object-cover object-[80%_100%] lg:object-center"
+            className="absolute inset-0 -z-10 size-full object-cover object-[92%_100%] lg:object-[50%_70%]"
           />
           <div className="container-x pt-10 pb-16 md:pt-16 lg:py-24">
-            <div className="max-w-2xl [text-shadow:0_0_14px_var(--background),0_0_4px_var(--background)]">
-              <Eyebrow>Ready-mix concrete supplier</Eyebrow>
-              <h1 className="mt-5 text-[clamp(2.25rem,6.5vw,4.75rem)] font-extrabold leading-[1.05] text-primary">
-                Shree Rama<br /><span className="text-accent">Ready Mix</span> Concrete
+            <div className="max-w-xl">
+              <h1 className="text-[clamp(2rem,4.6vw,3.5rem)] font-bold leading-[1.12] text-balance text-primary">
+                Ready-mix concrete you can build on.
               </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed font-medium text-foreground md:mt-6 md:text-lg">
-                Superior quality concrete, on-time delivery and stronger construction. We have successfully completed many projects across homes, commercial buildings, industries and infrastructure — and we are ready for yours.
+              <p className="mt-4 max-w-md text-base leading-relaxed text-foreground/75 md:mt-5 md:text-lg">
+                Shree Rama supplies quality-tested concrete in grades M10 to M60, delivered on schedule for homes, commercial buildings and infrastructure.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3 [text-shadow:none]">
+              <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link to="/contact" className="btn btn-dark">Request a Quote <ArrowRight className="size-4" /></Link>
-                <Link to="/projects" className="btn btn-outline bg-background/85">Our Projects</Link>
+                <Link to="/projects" className="btn btn-outline bg-card">Our Projects</Link>
               </div>
             </div>
           </div>
