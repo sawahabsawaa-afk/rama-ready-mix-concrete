@@ -77,10 +77,7 @@ function Index() {
           </div>
           <div className="container-x relative pt-10 pb-8 md:pt-14 lg:max-w-none lg:px-[5%] lg:flex lg:min-h-[max(calc(100svh-16rem),36rem)] lg:items-center lg:py-16">
             <div className="lg:max-w-[56%]">
-              <p className="flex items-center gap-4 text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-muted-foreground sm:text-xs md:text-sm">
-                <span className="h-0.5 w-10 shrink-0 rounded-full bg-accent md:w-16" />Building a stronger tomorrow
-              </p>
-              <h1 className="mt-5 text-[clamp(2.4rem,4.9vw,5.25rem)] font-extrabold leading-[1.05] tracking-tight text-ink md:mt-6">
+              <h1 className="text-[clamp(2.4rem,4.9vw,5.25rem)] font-bold leading-[1.06] tracking-[-0.03em] text-ink">
                 Shree Rama<br />
                 <span className="lg:whitespace-nowrap"><span className="hero-underline text-accent">Ready Mix</span> Concrete</span>
               </h1>
@@ -95,7 +92,7 @@ function Index() {
               </ul>
               <Link to="/contact" className="btn btn-ink btn-pill mt-7 md:mt-9">
                 Get a Quote
-                <span className="grid size-9 place-items-center rounded-full bg-accent text-accent-foreground"><ArrowRight className="size-4" /></span>
+                <span className="grid size-7 place-items-center rounded-full bg-accent text-accent-foreground"><ArrowRight className="size-3.5" /></span>
               </Link>
             </div>
           </div>
