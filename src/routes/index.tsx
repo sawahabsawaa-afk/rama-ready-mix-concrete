@@ -9,7 +9,7 @@ import skyline from "@/assets/skyline.jpg.asset.json";
 import lightBg from "@/assets/light_background.jpg.asset.json";
 import { Eyebrow } from "@/components/site/PageHero";
 import { TruckBand } from "@/components/site/TruckBand";
-import { contact, locationUrl, pageHead } from "@/lib/site";
+import { contact, locationUrl, pageHead, mailHref, telHref } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead("Ready Mix Concrete in Mahabubnagar", "Shree Rama Ready Mix Concrete supplies quality-tested grades M10 to M40 and customised grades, with concrete pumping, dispatch services and mix consultation. Many projects completed across homes, commercial and infrastructure."),
@@ -320,8 +320,10 @@ function Index() {
               <Link to="/contact" className="btn btn-accent mt-8">Request a Quote <ArrowRight className="size-4" /></Link>
             </div>
             <div className="grid gap-4">
-              <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="flex items-center gap-4"><Phone className="size-5 text-accent" />{contact.phone}</a>
-              <a href={`mailto:${contact.email}`} className="flex items-center gap-4 break-all"><Mail className="size-5 shrink-0 text-accent" />{contact.email}</a>
+              {contact.phones.map((p) => (
+                <a key={p} href={telHref(p)} className="flex items-center gap-4 hover:text-accent"><Phone className="size-5 shrink-0 text-accent" />{p}</a>
+              ))}
+              <a href={mailHref} className="flex items-center gap-4 break-all hover:text-accent"><Mail className="size-5 shrink-0 text-accent" />{contact.email}</a>
               <a href={locationUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4"><MapPin className="size-5 text-accent" />Our plant location <ArrowUpRight className="size-4" /></a>
             </div>
           </div>

@@ -1,11 +1,14 @@
 export const locationUrl = "https://maps.app.goo.gl/ba3wXxF43EkhN5uk6?g_st=ac";
 
-// Placeholders until the owner supplies real contact details.
+// Owner-supplied phone numbers and email; working hours are still a placeholder.
 export const contact = {
-  phone: "+91 00000 00000",
-  email: "info@shreeramarmc.example",
+  phones: ["+91 95813 11155", "+91 95814 11155"],
+  email: "sales@shreeramarmc.com",
   hours: "Mon – Sat, 8:00 AM – 7:00 PM",
 };
+
+export const telHref = (phone: string) => `tel:${phone.replace(/\s/g, "")}`;
+export const mailHref = `mailto:${contact.email}`;
 
 export const navigation = [
   { label: "Home", to: "/" },

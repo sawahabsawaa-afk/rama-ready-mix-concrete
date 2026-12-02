@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import logo from "@/assets/shree-rama-footer-logo.png.asset.json";
-import { contact, locationUrl, navigation } from "@/lib/site";
+import { contact, locationUrl, mailHref, navigation, telHref } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -28,8 +28,10 @@ export function Footer() {
         <div>
           <h3 className="footer-h">Get in touch</h3>
           <ul className="mt-5 grid gap-4 text-sm">
-            <li className="flex gap-3"><Phone className="size-4 shrink-0 text-accent" />{contact.phone}</li>
-            <li className="flex gap-3"><Mail className="size-4 shrink-0 text-accent" />{contact.email}</li>
+            {contact.phones.map((p) => (
+              <li key={p}><a href={telHref(p)} className="flex gap-3 hover:text-accent"><Phone className="size-4 shrink-0 text-accent" />{p}</a></li>
+            ))}
+            <li><a href={mailHref} className="flex gap-3 break-all hover:text-accent"><Mail className="size-4 shrink-0 text-accent" />{contact.email}</a></li>
             <li><a href={locationUrl} target="_blank" rel="noopener noreferrer" className="flex gap-3 hover:text-accent"><MapPin className="size-4 shrink-0 text-accent" />View plant on Google Maps <ArrowUpRight className="size-4" /></a></li>
           </ul>
         </div>

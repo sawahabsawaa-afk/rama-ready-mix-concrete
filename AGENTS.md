@@ -32,7 +32,7 @@ use the editor.
 ## Project rules
 - Shared header/footer live in src/components/site and wrap <Outlet /> in __root.tsx — one layout for all pages.
 - The mobile side menu is rendered outside <header>: the header's backdrop-blur would otherwise trap the fixed drawer inside it.
-- Site-wide content (nav, contact details, grades) lives in src/lib/site.ts so pages stay in sync; contact values are placeholders until the owner supplies them.
+- Site-wide content (nav, contact details, grades) lives in src/lib/site.ts so pages stay in sync; phone and email links are built with telHref/mailHref there so every number is tap-to-call.
 - Buttons use the btn/btn-* utilities in src/styles.css for one consistent style (softly rounded rectangle, flat, no glow or lift) — restyle there, not per page.
 - The home hero follows the owner's reference design: on lg+ the photo sits on the right clipped with a slanted edge (clip-path) beside the text; below lg the same image shows uncropped (object-contain, natural aspect) under the text, because the owner wants the full photo on phones. No dark shadows.
 - Headings use the --font-display token and body --font-sans (src/styles.css, loaded in __root.tsx) — change typefaces there only.
