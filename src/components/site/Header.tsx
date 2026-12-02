@@ -50,8 +50,8 @@ export function Header() {
             <ul className="grid gap-1">
               {navigation.map((n, i) => (
                 <li key={n.to} style={{ transitionDelay: open ? `${120 + i * 50}ms` : "0ms" }} className={`transition-all duration-500 ${open ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0"}`}>
-                  <Link to={n.to} onClick={() => setOpen(false)} className="flex items-center justify-between rounded-2xl px-4 py-3.5 font-display text-xl font-semibold text-primary hover:bg-secondary" activeProps={{ className: "flex items-center justify-between rounded-2xl px-4 py-3.5 font-display text-xl font-semibold bg-accent-soft text-primary" }} activeOptions={{ exact: true }}>
-                    {n.label}<ArrowRight className="size-4 text-accent" />
+                  <Link to={n.to} onClick={() => setOpen(false)} className="flex items-center justify-between rounded-r-md border-l-2 px-3 py-2.5 font-display text-base transition-colors" inactiveProps={{ className: "border-transparent font-medium text-foreground/75 hover:bg-secondary/60 hover:text-primary" }} activeProps={{ className: "border-accent font-semibold text-primary" }} activeOptions={{ exact: true }}>
+                    {n.label}<ArrowRight className="size-3.5 text-accent/70" />
                   </Link>
                 </li>
               ))}
