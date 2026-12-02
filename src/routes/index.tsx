@@ -60,6 +60,11 @@ function Index() {
       {/* Hero — matches the owner's reference design */}
       <section className="bg-hero">
         <div className="relative isolate overflow-hidden lg:min-h-[max(calc(100svh-16rem),36rem)]">
+          <div aria-hidden="true" className="hero-dots pointer-events-none absolute inset-0 -z-10" />
+          <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-24 -z-10 size-64 rounded-full border border-accent/25 lg:top-auto lg:right-auto lg:-bottom-40 lg:-left-40 lg:size-96">
+            <span className="absolute inset-8 rounded-full border border-accent/20" />
+            <span className="absolute inset-16 rounded-full border border-accent/15" />
+          </div>
           <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-[56%] lg:[clip-path:polygon(40%_0,100%_0,100%_100%,0_100%)]">
             <img
               src={heroBg.url}
@@ -77,17 +82,21 @@ function Index() {
               </p>
               <h1 className="mt-5 text-[clamp(2.4rem,4.9vw,5.25rem)] font-extrabold leading-[1.05] tracking-tight text-ink md:mt-6">
                 Shree Rama<br />
-                <span className="lg:whitespace-nowrap"><span className="text-accent">Ready Mix</span> Concrete</span>
+                <span className="lg:whitespace-nowrap"><span className="hero-underline text-accent">Ready Mix</span> Concrete</span>
               </h1>
-              <ul className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-base text-ink/80 sm:gap-x-3 md:mt-7 md:text-xl lg:flex-nowrap lg:whitespace-nowrap">
+              <ul className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[0.95rem] text-ink/80 sm:gap-x-3 md:mt-7 md:text-xl lg:flex-nowrap lg:whitespace-nowrap">
                 {["Superior Quality", "On-Time Delivery", "Stronger Construction"].map((t, i) => (
-                  <li key={t} className="flex items-center gap-3">
+                  <li key={t} className="flex items-center gap-2 sm:gap-3">
+                    <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-accent sm:hidden" />
                     {i > 0 && <span aria-hidden="true" className="hidden h-5 w-px bg-ink/35 sm:block" />}
                     {t}
                   </li>
                 ))}
               </ul>
-              <Link to="/contact" className="btn btn-ink btn-pill mt-8 md:mt-10">Get a Quote <ArrowRight className="size-4" /></Link>
+              <Link to="/contact" className="btn btn-ink btn-pill mt-7 md:mt-9">
+                Get a Quote
+                <span className="grid size-9 place-items-center rounded-full bg-accent text-accent-foreground"><ArrowRight className="size-4" /></span>
+              </Link>
             </div>
           </div>
           <img
