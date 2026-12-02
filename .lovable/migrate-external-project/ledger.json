@@ -1,0 +1,58 @@
+[
+ {
+  "capability": "code (pages, layout, styles)",
+  "source": "github: raahehidayath/precision-concrete-studio",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "images and logo (14 hosted assets)",
+  "source": "source project asset storage",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "schema",
+  "source": "none detected",
+  "outcome": "absent",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "records",
+  "source": "none detected",
+  "outcome": "absent",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "auth identities and authorization",
+  "source": "none detected",
+  "outcome": "absent",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "external providers, webhooks, schedules, secrets",
+  "source": "none detected (only Google Fonts and a Google Maps link)",
+  "outcome": "preserve",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "contact page",
+  "source": "src/routes/contact.tsx",
+  "outcome": "migrate",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "verification",
+  "source": "-",
+  "outcome": "build OK; all 6 routes and images checked in browser at desktop, tablet and phone widths",
+  "status": "verified",
+  "next_action": "none"
+ }
+]

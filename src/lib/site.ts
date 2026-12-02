@@ -1,0 +1,55 @@
+export const locationUrl = "https://maps.app.goo.gl/ba3wXxF43EkhN5uk6?g_st=ac";
+
+// Placeholders until the owner supplies real contact details.
+export const contact = {
+  phone: "+91 00000 00000",
+  email: "info@shreeramarmc.example",
+  hours: "Mon – Sat, 8:00 AM – 7:00 PM",
+};
+
+export const navigation = [
+  { label: "Home", to: "/" },
+  { label: "About Us", to: "/about" },
+  { label: "Our Products", to: "/products" },
+  { label: "Why Us", to: "/why-us" },
+  { label: "Projects", to: "/projects" },
+  { label: "Contact Us", to: "/contact" },
+] as const;
+
+export const grades = [
+  { name: "M10 – M15", use: "PCC, levelling courses, flooring base and non-structural work." },
+  { name: "M20 – M25", use: "Residential slabs, beams, columns, footings and RCC work." },
+  { name: "M30 – M35", use: "Commercial buildings, heavy slabs, pavements and industrial floors." },
+  { name: "M40 & above", use: "High-rise structures, bridges, pre-stressed and special works." },
+];
+
+export const specialties = [
+  { title: "Self-Compacting Concrete", text: "Flows into dense rebar and complex forms without vibration." },
+  { title: "Pump Mix Concrete", text: "Designed for smooth pumping to upper floors and long distances." },
+  { title: "Waterproof Concrete", text: "Admixture-enhanced mixes for basements, tanks and roofs." },
+  { title: "Fibre Reinforced Concrete", text: "Improved crack resistance for floors and pavements." },
+  { title: "Early Strength Concrete", text: "Faster de-shuttering to keep tight schedules on track." },
+  { title: "Light Weight Concrete", text: "Lower dead load for fillings, partitions and roof slopes." },
+];
+
+export const stats = [
+  { value: "M10–M60", label: "Concrete grades" },
+  { value: "100%", label: "Batch-tested mixes" },
+  { value: "On-time", label: "Planned deliveries" },
+  { value: "24×7", label: "Site support on request" },
+];
+
+export function pageHead(title: string, description: string) {
+  const full = `${title} | Shree Rama Ready Mix Concrete`;
+  return {
+    meta: [
+      { title: full },
+      { name: "description", content: description },
+      { property: "og:title", content: full },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  };
+}
+
