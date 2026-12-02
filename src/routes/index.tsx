@@ -60,7 +60,11 @@ function Index() {
       {/* Hero — matches the owner's reference design */}
       <section className="bg-hero">
         <div className="relative isolate overflow-hidden lg:min-h-[max(calc(100svh-12.5rem),38rem)]">
-          <div aria-hidden="true" className="hero-dots pointer-events-none absolute inset-0 -z-10" />
+          <div aria-hidden="true" className="hero-dots pointer-events-none absolute inset-0 -z-10 lg:hidden" />
+          <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 -z-10 hidden lg:block" />
+          <div aria-hidden="true" className="hero-grain pointer-events-none absolute inset-0 -z-10 hidden lg:block" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-[2.25rem] hidden w-[56%] bg-ink/10 [clip-path:polygon(40%_0,100%_0,100%_100%,0_100%)] lg:block" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-[0.75rem] hidden w-[56%] bg-accent [clip-path:polygon(40%_0,100%_0,100%_100%,0_100%)] lg:block" />
           <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-24 -z-10 size-64 rounded-full border border-accent/25 lg:top-auto lg:right-auto lg:-bottom-40 lg:-left-40 lg:size-96">
             <span className="absolute inset-8 rounded-full border border-accent/20" />
             <span className="absolute inset-16 rounded-full border border-accent/15" />
@@ -75,13 +79,13 @@ function Index() {
               className="hero-fade hidden size-full object-cover object-[72%_60%] lg:block"
             />
           </div>
-          <div className="container-x relative pt-14 pb-12 md:pt-20 md:pb-14 lg:max-w-none lg:px-[5%] lg:flex lg:min-h-[max(calc(100svh-12.5rem),38rem)] lg:items-center lg:py-16">
+          <div className="container-x relative pt-11 pb-10 md:pt-20 md:pb-14 lg:max-w-none lg:px-[5%] lg:flex lg:min-h-[max(calc(100svh-12.5rem),38rem)] lg:items-center lg:py-16">
             <div className="lg:max-w-[56%]">
-              <h1 className="hero-rise text-[clamp(2.9rem,5vw,5.5rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+              <h1 className="hero-rise text-[clamp(2.6rem,5vw,5.5rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
                 Shree Rama<br />
                 <span className="lg:whitespace-nowrap"><span className="hero-underline text-accent">Ready Mix</span> Concrete</span>
               </h1>
-              <ul className="hero-rise mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[1.05rem] text-ink/75 [animation-delay:120ms] sm:gap-x-3 md:mt-7 md:text-xl lg:flex-nowrap lg:whitespace-nowrap">
+              <ul className="hero-rise mt-6 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-base text-ink/75 [animation-delay:120ms] sm:gap-x-3 md:mt-7 md:text-xl lg:flex-nowrap lg:whitespace-nowrap">
                 {["Superior Quality", "On-Time Delivery", "Stronger Construction"].map((t, i) => (
                   <li key={t} className="flex items-center gap-2 sm:gap-3">
                     <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-accent sm:hidden" />
