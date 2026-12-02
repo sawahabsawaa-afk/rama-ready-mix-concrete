@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Building2, Factory, Home, Mail, MapPin, Phone, Quote, Route as RoadIcon } from "lucide-react";
-import heroBg from "@/assets/plant_fleet_row.jpg.asset.json";
+import heroBg from "@/assets/company_plant_fleet_sky.jpg.asset.json";
 import pour from "@/assets/pour.jpg.asset.json";
 import lab from "@/assets/lab.jpg.asset.json";
 import slab from "@/assets/slab.jpg.asset.json";
@@ -53,26 +53,26 @@ function Index() {
     <>
       {/* Hero — one company image for every screen size */}
       <section className="bg-background">
-        <div className="relative isolate flex min-h-[max(calc(100svh-5rem),42rem)] items-start overflow-hidden md:min-h-[42rem] lg:min-h-[max(calc(100svh-12rem),44rem)]">
+        <div className="relative isolate flex min-h-[max(calc(100svh-5rem),32rem)] items-start overflow-hidden md:min-h-[50rem] lg:min-h-[max(calc(100svh-12rem),44rem)]">
           <img
             src={heroBg.url}
-            alt="Row of transit mixers parked in front of the batching plant and office"
+            alt="Shree Rama batching plant, silos and office with a row of white transit mixers"
             fetchPriority="high"
-            width={1792}
-            height={1008}
-            className="absolute inset-0 -z-10 size-full object-cover object-[34%_100%] md:object-[60%_100%] lg:object-[50%_100%]"
+            width={1536}
+            height={1920}
+            className="absolute inset-0 -z-10 size-full object-cover object-[85%_100%] md:object-[60%_100%] lg:object-[50%_92%]"
           />
-          <div className="container-x pt-10 pb-16 md:pt-14 lg:pt-16">
-            <div className="max-w-md lg:max-w-lg xl:max-w-xl">
-              <h1 className="text-[clamp(2rem,4.4vw,3.4rem)] font-extrabold leading-[1.1] text-balance text-primary">
-                Ready-mix concrete, delivered at scale.
+          <div className="container-x pt-6 pb-16 md:pt-14 lg:pt-16 2xl:max-w-none 2xl:px-24">
+            <div className="max-w-md lg:max-w-lg">
+              <h1 className="text-[clamp(1.9rem,4.2vw,3.25rem)] font-extrabold leading-[1.1] text-balance text-primary">
+                Engineered concrete for structures that last.
               </h1>
-              <p className="mt-4 max-w-md text-base leading-relaxed text-foreground/85 md:mt-5 md:text-lg">
-                Shree Rama supplies quality-tested concrete in grades M10 to M60, delivered on schedule for homes, commercial buildings and infrastructure.
+              <p className="mt-4 text-[0.95rem] leading-relaxed text-foreground/85 md:mt-5 md:text-lg">
+                Shree Rama Ready Mix Concrete supplies quality-tested grades M10 to M60, produced in a computerised batching plant and delivered on schedule to your site.
               </p>
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <Link to="/contact" className="btn btn-accent">Request a Quote <ArrowRight className="size-4" /></Link>
-                <Link to="/projects" className="btn btn-outline">Our Projects</Link>
+              <div className="mt-6 flex flex-wrap items-center gap-3 md:mt-8">
+                <Link to="/contact" className="btn btn-dark">Request a Quote <span className="btn-chip"><ArrowRight className="size-4" /></span></Link>
+                <Link to="/projects" className="btn btn-outline">Our Projects <ArrowUpRight className="size-4 text-accent" /></Link>
               </div>
             </div>
           </div>

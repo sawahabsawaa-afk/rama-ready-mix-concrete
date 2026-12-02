@@ -27,7 +27,7 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-3">
           <Link to="/contact" className="btn btn-accent hidden sm:inline-flex">Get a Quote <ArrowRight className="size-4" /></Link>
-          <button aria-label="Open menu" aria-expanded={open} aria-controls="side-menu" onClick={() => setOpen(true)} className="group grid size-12 place-items-center rounded-full border-2 border-accent bg-card transition hover:bg-accent-soft active:scale-95 xl:hidden">
+          <button aria-label="Open menu" aria-expanded={open} aria-controls="side-menu" onClick={() => setOpen(true)} className="group grid size-12 place-items-center rounded-lg transition hover:bg-secondary active:scale-95 xl:hidden">
             <span aria-hidden="true" className="grid w-5 justify-items-end gap-[5px]">
               <span className="h-[2.5px] w-5 rounded-full bg-foreground" />
               <span className="h-[2.5px] w-3.5 rounded-full bg-accent transition-all duration-300 group-hover:w-5" />

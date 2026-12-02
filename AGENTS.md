@@ -34,5 +34,5 @@ use the editor.
 - The mobile side menu is rendered outside <header>: the header's backdrop-blur would otherwise trap the fixed drawer inside it.
 - Site-wide content (nav, contact details, grades) lives in src/lib/site.ts so pages stay in sync; contact values are placeholders until the owner supplies them.
 - Buttons use the btn/btn-* utilities in src/styles.css for one consistent style (softly rounded rectangle, flat, no glow or lift) — restyle there, not per page.
-- The home hero uses one image file for every breakpoint (no <picture>/mobile variant), full-bleed behind the text everywhere; no overlay, fade or text-shadow — the photo keeps open sky where the text sits, so pick object-position per breakpoint and keep the text top-aligned and narrow enough to stay over sky.
+- The home hero uses one image file for every breakpoint (no <picture>/mobile variant), full-bleed behind the text everywhere; no overlay, fade or text-shadow — the photo keeps open sky where the text sits, so pick object-position per breakpoint and keep the text top-aligned and narrow enough to stay over sky. The image is portrait (extra sky on top) so phones see nearly the whole scene while wide screens crop the sky.
 - Headings use the --font-display token and body --font-sans (src/styles.css, loaded in __root.tsx) — change typefaces there only.
