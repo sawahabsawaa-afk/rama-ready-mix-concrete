@@ -35,6 +35,7 @@
   --shadow-soft: 0 4px 24px -12px color-mix(in oklab, var(--primary) 25%, transparent);
   --shadow-lift: 0 24px 60px -24px color-mix(in oklab, var(--primary) 45%, transparent);
   --color-accent-soft: var(--accent-soft);
+  --color-ink: var(--ink);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -94,6 +95,8 @@
   --accent: oklch(0.71 0.16 55);
   --accent-foreground: oklch(0.2 0.04 258);
   --accent-soft: oklch(0.96 0.04 70);
+  --ink: oklch(0.27 0.012 260);
+  --gradient-hero: linear-gradient(115deg, oklch(0.99 0.002 250) 0%, oklch(0.955 0.004 250) 100%);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.91 0.012 255);
@@ -170,6 +173,9 @@ body { font-family: var(--font-sans); }
 @utility logo-plaque { box-shadow: 0 3px 10px -2px color-mix(in oklab, var(--accent) 22%, transparent), 0 1px 1px color-mix(in oklab, var(--primary) 6%, transparent); }
 @utility btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; border-radius: .625rem; border: 1.5px solid transparent; padding: .7rem 1.5rem; font-weight: 600; font-size: .95rem; line-height: 1.2; letter-spacing: .005em; transition: background-color .2s, border-color .2s, color .2s; & svg { transition: transform .2s; } &:hover svg { transform: translateX(3px); } &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; } @media (max-width: 639px) { padding-inline: 1.1rem; } }
 @utility btn-chip { display: grid; place-items: center; width: 2.125rem; height: 2.125rem; margin-right: -.875rem; border-radius: .375rem; background: var(--accent); color: var(--accent-foreground); transition: background-color .2s; }
+@utility btn-ink { background: var(--ink); color: var(--primary-foreground); &:hover { background: color-mix(in oklab, var(--ink) 85%, white); } }
+@utility btn-pill { border-radius: 9999px; padding-inline: 2.25rem; min-height: 3.5rem; font-size: 1.05rem; }
+@utility bg-hero { background: var(--gradient-hero); }
 @utility btn-accent { background: var(--accent); color: var(--accent-foreground); & .btn-chip { background: var(--primary); color: var(--primary-foreground); } &:hover { background: color-mix(in oklab, var(--accent) 88%, var(--primary)); } }
 @utility btn-dark { background: var(--primary); color: var(--primary-foreground); &:hover { background: color-mix(in oklab, var(--primary) 86%, var(--primary-foreground)); } }
 @utility btn-outline { background: var(--card); border-color: color-mix(in oklab, var(--primary) 28%, transparent); color: var(--primary); &:hover { border-color: var(--primary); background: var(--secondary); } }

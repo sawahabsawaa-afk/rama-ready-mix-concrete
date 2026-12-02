@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Building2, Factory, Home, Mail, MapPin, Phone, Quote, Route as RoadIcon } from "lucide-react";
-import heroBg from "@/assets/company_plant_fleet_sky.jpg.asset.json";
+import { ArrowRight, ArrowUpRight, Building2, Clock, Factory, Gem, Handshake, Home, Mail, MapPin, Phone, Quote, Route as RoadIcon } from "lucide-react";
+import heroBg from "@/assets/mixer_truck_silos.jpg.asset.json";
 import pour from "@/assets/pour.jpg.asset.json";
 import lab from "@/assets/lab.jpg.asset.json";
 import slab from "@/assets/slab.jpg.asset.json";
@@ -8,12 +8,18 @@ import fleet from "@/assets/fleet.jpg.asset.json";
 import skyline from "@/assets/skyline.jpg.asset.json";
 import lightBg from "@/assets/light_background.jpg.asset.json";
 import { Eyebrow } from "@/components/site/PageHero";
-import { contact, locationUrl, pageHead, stats } from "@/lib/site";
+import { contact, locationUrl, pageHead } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead("Premium Ready Mix Concrete", "Shree Rama Ready Mix Concrete supplies quality-tested concrete grades M10 to M60 with planned, on-time delivery. Many projects completed across homes, commercial and infrastructure."),
   component: Index,
 });
+
+const highlights = [
+  { icon: Gem, title: "Premium Quality Concrete" },
+  { icon: Clock, title: "On-Time Delivery" },
+  { icon: Handshake, title: "Trusted by Builders" },
+];
 
 const sectors = [
   { icon: Home, title: "Residential", text: "Individual homes, villas and apartment blocks — footings, columns, beams and slabs." },
@@ -51,41 +57,63 @@ function LightSection({ children, className = "" }: { children: React.ReactNode;
 function Index() {
   return (
     <>
-      {/* Hero — one company image for every screen size */}
-      <section className="bg-background">
-        <div className="relative isolate flex min-h-[max(calc(100svh-5rem),32rem)] items-start overflow-hidden md:min-h-[50rem] lg:min-h-[max(calc(100svh-12rem),44rem)]">
-          <img
-            src={heroBg.url}
-            alt="Shree Rama batching plant, silos and office with a row of white transit mixers"
-            fetchPriority="high"
-            width={1536}
-            height={1920}
-            className="absolute inset-0 -z-10 size-full object-cover object-[85%_100%] md:object-[60%_100%] lg:object-[50%_92%]"
-          />
-          <div className="container-x pt-6 pb-16 md:pt-14 lg:pt-16 2xl:max-w-none 2xl:px-24">
-            <div className="max-w-md lg:max-w-lg">
-              <h1 className="text-[clamp(1.9rem,4.2vw,3.25rem)] font-extrabold leading-[1.1] text-balance text-primary">
-                Engineered concrete for structures that last.
-              </h1>
-              <p className="mt-4 text-[0.95rem] leading-relaxed text-foreground/85 md:mt-5 md:text-lg">
-                Shree Rama Ready Mix Concrete supplies quality-tested grades M10 to M60, produced in a computerised batching plant and delivered on schedule to your site.
+      {/* Hero — matches the owner's reference design */}
+      <section className="bg-hero">
+        <div className="relative isolate overflow-hidden lg:min-h-[max(calc(100svh-16rem),36rem)]">
+          <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-[56%] lg:[clip-path:polygon(40%_0,100%_0,100%_100%,0_100%)]">
+            <img
+              src={heroBg.url}
+              alt="Shree Rama transit mixer truck in front of the cement silos at the batching plant"
+              fetchPriority="high"
+              width={1536}
+              height={1024}
+              className="hidden size-full object-cover object-[72%_60%] lg:block"
+            />
+          </div>
+          <div className="container-x relative pt-10 pb-8 md:pt-14 lg:max-w-none lg:px-[5%] lg:flex lg:min-h-[max(calc(100svh-16rem),36rem)] lg:items-center lg:py-16">
+            <div className="lg:max-w-[56%]">
+              <p className="flex items-center gap-4 text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-muted-foreground sm:text-xs md:text-sm">
+                <span className="h-0.5 w-10 shrink-0 rounded-full bg-accent md:w-16" />Building a stronger tomorrow
               </p>
-              <div className="mt-6 flex flex-wrap items-center gap-3 md:mt-8">
-                <Link to="/contact" className="btn btn-dark">Request a Quote <span className="btn-chip"><ArrowRight className="size-4" /></span></Link>
-                <Link to="/projects" className="btn btn-outline">Our Projects <ArrowUpRight className="size-4 text-accent" /></Link>
-              </div>
+              <h1 className="mt-5 text-[clamp(2.4rem,4.9vw,5.25rem)] font-extrabold leading-[1.05] tracking-tight text-ink md:mt-6">
+                Shree Rama<br />
+                <span className="lg:whitespace-nowrap"><span className="text-accent">Ready Mix</span> Concrete</span>
+              </h1>
+              <ul className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-base text-ink/80 sm:gap-x-3 md:mt-7 md:text-xl lg:flex-nowrap lg:whitespace-nowrap">
+                {["Superior Quality", "On-Time Delivery", "Stronger Construction"].map((t, i) => (
+                  <li key={t} className="flex items-center gap-3">
+                    {i > 0 && <span aria-hidden="true" className="hidden h-5 w-px bg-ink/35 sm:block" />}
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <Link to="/contact" className="btn btn-ink btn-pill mt-8 md:mt-10">Get a Quote <ArrowRight className="size-4" /></Link>
             </div>
           </div>
+          <img
+            src={heroBg.url}
+            alt=""
+            aria-hidden="true"
+            width={1536}
+            height={1024}
+            className="block aspect-[3/2] w-full object-contain lg:hidden"
+          />
         </div>
-        <div className="bg-primary text-primary-foreground">
-          <dl className="container-x grid grid-cols-2 gap-x-6 gap-y-6 py-7 md:grid-cols-4 md:py-8">
-            {stats.map((s) => (
-              <div key={s.label} className="border-l-2 border-accent pl-4">
-                <dd className="font-display text-xl font-bold md:text-2xl">{s.value}</dd>
-                <dt className="mt-0.5 text-sm text-primary-foreground/75">{s.label}</dt>
-              </div>
+
+        {/* Feature strip */}
+        <div className="relative isolate overflow-hidden border-t border-border/60 bg-card">
+          <ul className="container-x grid grid-cols-3 gap-3 pt-6 pb-14 sm:gap-6 lg:flex lg:py-8 lg:max-w-none lg:gap-0 lg:px-[5%]">
+            {highlights.map(({ icon: Icon, title }, i) => (
+              <li key={title} className={`flex flex-col items-center gap-2 text-center sm:flex-row sm:gap-4 sm:text-left lg:pr-12 ${i > 0 ? "sm:border-l sm:border-border sm:pl-6 lg:pl-12" : ""}`}>
+                <Icon className="size-8 shrink-0 text-accent md:size-10" strokeWidth={1.6} />
+                <span className="text-sm font-medium leading-snug text-ink md:text-lg">{title}</span>
+              </li>
             ))}
-          </dl>
+          </ul>
+          <div aria-hidden="true" className="pointer-events-none absolute right-0 bottom-0 -z-10 h-10 w-3/4 lg:h-full lg:w-[48%]">
+            <span className="absolute inset-0 bg-accent [clip-path:polygon(42%_100%,100%_0,100%_100%)]" />
+            <span className="absolute inset-0 bg-ink [clip-path:polygon(4%_100%,100%_30%,100%_100%)]" />
+          </div>
         </div>
       </section>
 
