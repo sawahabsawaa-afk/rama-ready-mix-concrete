@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Building2, Clock, Factory, Gem, Handshake, Home, Mail, MapPin, Phone, Quote, Route as RoadIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Clock, Gem, Handshake, Mail, MapPin, Phone, Quote } from "lucide-react";
 import heroBg from "@/assets/mixer_truck_silos.jpg.asset.json";
 import pour from "@/assets/pour.jpg.asset.json";
 import lab from "@/assets/lab.jpg.asset.json";
@@ -22,10 +22,10 @@ const highlights = [
 ];
 
 const sectors = [
-  { icon: Home, title: "Residential", text: "Individual homes, villas and apartment blocks — footings, columns, beams and slabs." },
-  { icon: Building2, title: "Commercial", text: "Offices, retail and commercial complexes with large, tightly scheduled pours." },
-  { icon: Factory, title: "Industrial", text: "Warehouses, sheds and heavy-duty floors that need high-strength, durable mixes." },
-  { icon: RoadIcon, title: "Infrastructure", text: "Roads, bridges and public works supplied to specification, pour after pour." },
+  { title: "Residential", text: "Individual homes, villas and apartment blocks — footings, columns, beams and slabs." },
+  { title: "Commercial", text: "Offices, retail and commercial complexes with large, tightly scheduled pours." },
+  { title: "Industrial", text: "Warehouses, sheds and heavy-duty floors that need high-strength, durable mixes." },
+  { title: "Infrastructure", text: "Roads, bridges and public works supplied to specification, pour after pour." },
 ];
 
 const steps = [
@@ -33,6 +33,14 @@ const steps = [
   ["Mix design & quote", "We confirm the right mix for your structure and send a clear quotation."],
   ["Batching & testing", "Concrete is batched by computer and checked before it leaves the plant."],
   ["Delivery & pour", "Transit mixers arrive in a planned sequence, with pump support if needed."],
+] as const;
+
+const guide = [
+  ["What it is", "Ready-mix concrete is concrete that is made in a batching plant instead of on your site. Cement, sand, aggregates, water and admixtures are weighed by a computer to a fixed recipe, mixed, and loaded into a transit mixer. The drum keeps turning on the road so the concrete reaches you fresh, uniform and ready to place.", "Because every batch follows the same recipe, the strength you are promised is the strength you get — in the first truck and in the last."],
+  ["How it differs from mixing on site", "Site mixing depends on the people and the day: materials are measured by eye or by volume, water is added by feel, and quality changes from one batch to the next. It also needs space for cement bags, sand and aggregates, and it leaves dust and waste behind.", "With ready-mix, nothing is stored on your site, large pours finish in hours rather than days, and the mix is checked before it leaves the plant. You pay for the concrete you use, not for the material you lose."],
+  ["Understanding the grades", "The grade tells you how strong the concrete will be after 28 days. In M20, the number means a strength of 20 newtons per square millimetre. Lower grades such as M10 and M15 are used for levelling and base layers. M20 and M25 are common for house slabs, beams, columns and footings. M30 and above are used where loads are heavy — commercial buildings, industrial floors, tall structures and bridges.", "Your structural engineer decides the grade. We design the mix to reach it."],
+  ["What we need to plan your pour", "To give you an accurate quotation we need four things: the grade, the quantity in cubic metres, the location of your site, and the date and time you want to pour. It also helps to know how the concrete will be placed — directly from the truck or with a pump — and whether the truck can reach the pour point."],
+  ["After the concrete is placed", "Concrete gains its strength over time, and only if it stays moist. Keep the surface wet for at least seven days, and longer in hot, dry weather. Do not remove the supports under slabs and beams until your engineer says the concrete is strong enough. Good curing costs very little and makes the difference between a surface that lasts and one that cracks."],
 ] as const;
 
 function Prose({ title, children }: { title: string; children: React.ReactNode }) {
@@ -132,16 +140,13 @@ function Index() {
             <Eyebrow>Where we deliver</Eyebrow>
             <h2 className="mt-4 text-[clamp(1.75rem,4vw,2.5rem)] font-bold leading-tight text-primary">Every kind of build, across Mahabubnagar.</h2>
             <p className="mt-5 leading-relaxed text-muted-foreground">We supply ready-mix concrete for homes, commercial buildings, industrial floors and public works. All of our services are available to sites within Mahabubnagar district and the nearby areas around it.</p>
-            <p className="mt-6 inline-flex items-center gap-2.5 text-sm font-semibold text-primary"><MapPin className="size-4 shrink-0 text-accent" />Service area: Mahabubnagar district and nearby</p>
+            <p className="mt-4 leading-relaxed text-muted-foreground">If your site is in or around Mahabubnagar, tell us where it is and we will confirm delivery and plan the pour with you.</p>
           </div>
           <dl className="divide-y divide-border border-y border-border">
-            {sectors.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 py-5 md:py-6">
-                <Icon className="mt-1 size-6 shrink-0 text-accent" strokeWidth={1.6} />
-                <div>
-                  <dt className="font-display text-lg font-bold text-primary">{title}</dt>
-                  <dd className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{text}</dd>
-                </div>
+            {sectors.map(({ title, text }) => (
+              <div key={title} className="py-5 md:py-6">
+                <dt className="font-display text-lg font-bold text-primary">{title}</dt>
+                <dd className="mt-1.5 leading-relaxed text-muted-foreground">{text}</dd>
               </div>
             ))}
           </dl>
@@ -178,6 +183,27 @@ function Index() {
             </li>
           ))}
         </ol>
+      </section>
+
+      {/* Reading guide */}
+      <section className="container-x pb-20 md:pb-24">
+        <div className="grid gap-10 border-t border-border pt-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 md:pt-16">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <Eyebrow>About ready-mix concrete</Eyebrow>
+            <h2 className="mt-4 text-[clamp(1.75rem,4vw,2.5rem)] font-bold leading-tight text-primary">What ready-mix concrete is, and what it does for your build.</h2>
+            <p className="mt-5 leading-relaxed text-muted-foreground">A short guide for owners, engineers and contractors who want to understand what they are ordering before the first truck arrives.</p>
+          </div>
+          <div className="space-y-9">
+            {guide.map(([title, ...paras]) => (
+              <article key={title}>
+                <h3 className="text-xl font-bold text-primary">{title}</h3>
+                {paras.map((t) => (
+                  <p key={t} className="mt-3 leading-relaxed text-muted-foreground">{t}</p>
+                ))}
+              </article>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* Services */}

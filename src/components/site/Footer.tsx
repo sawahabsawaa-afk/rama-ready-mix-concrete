@@ -8,9 +8,9 @@ export function Footer() {
     <footer className="curve-top relative mt-24 bg-primary text-primary-foreground">
       <div className="container-x grid gap-12 pb-10 pt-20 md:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
         <div>
-          <img src={logo.url} alt="Shree Rama Ready Mix Concrete" width={1476} height={497} className="logo-3d h-20 w-auto" loading="lazy" />
+          <img src={logo.url} alt="Shree Rama Ready Mix Concrete" width={1473} height={494} className="logo-3d h-20 w-auto" loading="lazy" />
           <p className="mt-6 max-w-xs text-sm leading-relaxed opacity-80">
-            Quality ready-mix concrete, engineered mixes and dependable delivery for homes, businesses and infrastructure.
+            Quality ready-mix concrete, engineered mixes and dependable delivery for homes, businesses and infrastructure. We serve sites within Mahabubnagar district and the nearby areas.
           </p>
         </div>
         <div>
