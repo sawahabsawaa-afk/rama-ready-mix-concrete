@@ -20,7 +20,15 @@ export const grades = [
   { name: "M10 – M15", use: "PCC, levelling courses, flooring base and non-structural work." },
   { name: "M20 – M25", use: "Residential slabs, beams, columns, footings and RCC work." },
   { name: "M30 – M35", use: "Commercial buildings, heavy slabs, pavements and industrial floors." },
-  { name: "M40", use: "Our highest grade — heavily loaded columns, beams and demanding structural work." },
+  { name: "M40", use: "Our highest standard grade — heavily loaded columns, beams and demanding structural work." },
+  { name: "Customised", use: "Grades and mixes made to your engineer's specification, for work the standard grades do not cover." },
+];
+
+export const services = [
+  { title: "Concrete Pumping", text: "Our pumps place concrete exactly where it is needed — upper floors, deep foundations and hard-to-reach corners of the site. Pumping is faster and cleaner than moving concrete by hand, and it keeps the pour continuous so the structure sets as one solid piece." },
+  { title: "Dispatch Services", text: "Our dispatch team plans every delivery around your pour. Trucks leave the plant in the right order and at the right gap, so concrete reaches your site fresh, your crew is never left waiting, and large pours carry on without a break." },
+  { title: "Mix Consultation", text: "Not sure which mix suits your work? Our team studies your structure, site conditions and schedule, then recommends the right grade and mix. You get straightforward advice before you order, and guidance on placing and curing afterwards." },
+  { title: "Customised Grades", text: "Beyond our standard M10 to M40 range, we design and supply customised grades to your engineer's specification — adjusted for strength, workability, setting time or durability, and tested before they leave the plant." },
 ];
 
 export const specialties = [

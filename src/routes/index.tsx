@@ -12,12 +12,12 @@ import { TruckBand } from "@/components/site/TruckBand";
 import { contact, locationUrl, pageHead } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
-  head: () => pageHead("Premium Ready Mix Concrete", "Shree Rama Ready Mix Concrete supplies quality-tested concrete grades M10 to M40 with planned, on-time delivery. Many projects completed across homes, commercial and infrastructure."),
+  head: () => pageHead("Ready Mix Concrete in Mahabubnagar", "Shree Rama Ready Mix Concrete supplies quality-tested grades M10 to M40 and customised grades, with concrete pumping, dispatch services and mix consultation. Many projects completed across homes, commercial and infrastructure."),
   component: Index,
 });
 
 const highlights = [
-  { icon: Gem, title: "Premium Quality Concrete" },
+  { icon: Gem, title: "Superior Quality Concrete" },
   { icon: Clock, title: "On-Time Delivery" },
   { icon: Handshake, title: "Trusted by Builders" },
 ];
@@ -235,7 +235,8 @@ function Index() {
           <Eyebrow>Concrete products</Eyebrow>
           <h2 className="mt-4 text-[clamp(2rem,4.5vw,3rem)] font-bold leading-tight text-primary">A grade for every structure.</h2>
           <p className="mt-5 leading-relaxed text-muted-foreground">We supply standard grades <strong className="text-primary">M10 to M25</strong> for PCC, levelling, residential slabs, beams, columns and footings, and high-strength grades <strong className="text-primary">M30 to M40</strong> for commercial buildings, heavy slabs and industrial floors.</p>
-          <p className="mt-4 leading-relaxed text-muted-foreground">For demanding work we also produce specialty mixes — pump mix, self-compacting, waterproof, fibre-reinforced, early-strength and lightweight concrete — each designed for the job it has to do.</p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">For demanding work we also produce specialty mixes — pump mix, self-compacting, waterproof, fibre-reinforced, early-strength and lightweight concrete — each designed for the job it has to do. If your structure needs something different, we also supply <strong className="text-primary">customised grades</strong> made to your engineer's specification.</p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">Concrete is only part of what we do. We also offer <strong className="text-primary">concrete pumping</strong>, <strong className="text-primary">dispatch services</strong> that plan and track every truck, and <strong className="text-primary">mix consultation</strong> to help you choose the right mix before you order.</p>
           <Link to="/products" className="btn btn-outline mt-8">View All Products <ArrowRight className="size-4" /></Link>
         </div>
       </section>
@@ -265,7 +266,7 @@ function Index() {
           <div>
             <Eyebrow>Why choose us?</Eyebrow>
             <h2 className="mt-4 text-[clamp(2rem,4.5vw,3rem)] font-bold leading-tight text-primary">The reliable choice for stronger construction.</h2>
-            <p className="mt-5 leading-relaxed text-muted-foreground">We use premium raw materials and computerised batching, so every truck carries the same consistent mix. Our deliveries are scheduled around your crew, which means no idle labour and no cold joints. Ready-mix also saves you the cost of storing cement and aggregates on site, reduces wastage and gives you a cleaner, safer workplace.</p>
+            <p className="mt-5 leading-relaxed text-muted-foreground">We use carefully selected raw materials and computerised batching, so every truck carries the same consistent mix. Our deliveries are scheduled around your crew, which means no idle labour and no cold joints. Ready-mix also saves you the cost of storing cement and aggregates on site, reduces wastage and gives you a cleaner, safer workplace.</p>
             <p className="mt-4 leading-relaxed text-muted-foreground">Above all, we treat every customer as a long-term partner — offering honest advice on grade selection, curing and placement whenever you need it.</p>
           </div>
           <div>

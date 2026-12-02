@@ -20,9 +20,9 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <h3 className="footer-h">Products</h3>
+          <h3 className="footer-h">Products &amp; Services</h3>
           <ul className="mt-5 grid gap-3 text-sm opacity-80">
-            <li>Standard grades M10 – M25</li><li>High strength M30 – M40</li><li>Pump mix concrete</li><li>Self-compacting concrete</li><li>Waterproof concrete</li>
+            <li>Standard grades M10 – M25</li><li>High strength M30 – M40</li><li>Customised grades</li><li>Concrete pumping</li><li>Dispatch services</li><li>Mix consultation</li>
           </ul>
         </div>
         <div>

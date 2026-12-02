@@ -40,7 +40,7 @@ export function Header() {
 
       <div className={`fixed inset-0 z-50 xl:hidden ${open ? "pointer-events-auto" : "pointer-events-none"}`} aria-hidden={!open}>
         <div onClick={() => setOpen(false)} className={`absolute inset-0 bg-primary/25 transition-opacity duration-500 ${open ? "opacity-100" : "opacity-0"}`} />
-        <aside id="side-menu" role="dialog" aria-label="Menu" className={`absolute inset-y-0 right-0 flex w-[60%] max-w-md flex-col bg-card shadow-lift transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-1/2 sm:rounded-l-[2.5rem] ${open ? "translate-x-0" : "translate-x-full"}`}>
+        <aside id="side-menu" role="dialog" aria-label="Menu" className={`absolute inset-y-0 right-0 flex w-[60%] max-w-md flex-col bg-card transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-1/2 sm:rounded-l-[2.5rem] ${open ? "translate-x-0 shadow-lift" : "translate-x-full"}`}>
           <div className="flex items-center justify-between border-b border-border p-6">
             <img src={logo.url} alt="" className="h-11 w-auto" />
             <button aria-label="Close menu" onClick={() => setOpen(false)} className="grid size-11 place-items-center rounded-full border border-border transition hover:rotate-90 hover:bg-secondary"><X className="size-5" /></button>
