@@ -1,4 +1,4 @@
-# Precision Concrete Studio
+# Shree Rama Ready Mix Concrete
 
 see this is repo https://github.com/sawahab077-byte/precision-concrete-studio.git so make it exactly same to same site and change the wallpaper to hd background of company change it to a proper professional background image and in desktop on navbar all the buttons home and all are in box so make it without box and in logo is in box make the logo same as in navbar it should not look different  like in box
 
