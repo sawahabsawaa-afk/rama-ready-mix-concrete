@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Mail, MapPin, Menu, Phone, X } from "lucide-react";
-import logo from "@/assets/shree-rama-logo-clean.png.asset.json";
+import logo from "@/assets/shree-rama-navbar-logo.png.asset.json";
 import { contact, locationUrl, navigation } from "@/lib/site";
 
 export function Header() {
